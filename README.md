@@ -12,6 +12,26 @@ Objectif : prédire si une maison appartient à la tranche de prix **Standard** 
 Le pipeline complet est exécuté directement dans **Snowflake**, sans export des données.
 
 ---
+
+## Choix de l'approche : Classification binaire
+
+Le dataset comporte une variable cible continue (`price`). Deux approches étaient possibles :
+
+| Approche | Description | Métriques |
+|----------|-------------|-----------|
+| Régression | Prédire la valeur exacte du prix | RMSE, MAE, R² |
+| **Classification** | **Classer le bien en gamme Standard ou Supérieure** | **Accuracy, Precision, Recall, F1** |
+
+Nous avons retenu la **classification binaire** pour les raisons suivantes :
+- Le besoin métier est d'identifier si un bien est « haut de gamme » ou non, pas de prédire un prix exact
+- Les métriques demandées dans les consignes (Accuracy, Precision, Recall) sont des métriques de classification
+- Le résultat est plus directement exploitable par les utilisateurs métier dans l'application Streamlit
+
+La variable cible `PRICE_CLASS` est définie comme :
+- **0** = prix ≤ médiane (gamme Standard)
+- **1** = prix > médiane (gamme Supérieure)
+
+---
 ## 🚀 Reproduire le projet dans Snowflake
 
 ### 1. Prérequis
